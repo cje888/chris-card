@@ -137,7 +137,7 @@
   .qrnote{text-align:center;color:var(--muted);font-size:.85rem;margin-top:12px}
   .qrnote b{color:var(--ink)}
 
-  .save{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:inherit;font-weight:700;padding:16px;border-radius:18px;border:0;cursor:pointer;color:#2b1f08;
+  .save{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:inherit;font-weight:700;padding:16px;border-radius:18px;border:0;cursor:pointer;color:#2b1f08;text-decoration:none;
     background:linear-gradient(100deg,var(--gold2),var(--gold));box-shadow:0 8px 0 -2px #8a6420,0 18px 30px rgba(230,194,122,.25),inset 0 2px 0 rgba(255,255,255,.6);transition:transform .15s}
   .save:active{transform:translateY(4px);box-shadow:0 3px 0 -2px #8a6420,0 8px 16px rgba(230,194,122,.2)}
 
@@ -207,7 +207,7 @@
     </details>
   </section>
 
-  <button class="save in" style="animation-delay:.3s" id="save" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M19 8v6M16 11h6"/></svg> Save my contact</button>
+  <a class="save in" style="animation-delay:.3s" id="save" href="chris-elliott.vcf" download="Chris-Elliott.vcf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M19 8v6M16 11h6"/></svg> Save my contact</a>
 
   <footer>Built by <a href="https://www.cevyq.com" id="footLink">CEVYQ Group</a> | <a href="https://www.cevyq.com">www.cevyq.com</a></footer>
 </main>
@@ -320,22 +320,6 @@ document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click
   const q = QR[b.dataset.qr], img = document.getElementById("qrImg");
   img.src = q.src; img.alt = q.alt; document.getElementById("qrNote").innerHTML = q.note;
 }));
-
-/* save contact (vCard) */
-document.getElementById("save").addEventListener("click", () => {
-  const v = ["BEGIN:VCARD","VERSION:3.0",
-    "N:"+ME.last+";"+ME.first+";;;","FN:"+ME.first+" "+ME.last,
-    "ORG:CEVYQ Group","TITLE:Founder",
-    "TEL;TYPE=CELL:"+ME.phone,
-    "TEL;TYPE=CELL,WhatsApp:"+ME.waPhone,
-    "URL:"+location.href.split("#")[0],
-    "END:VCARD"].join("\r\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([v],{type:"text/vcard"}));
-  a.download = "Chris-Elliott.vcf"; a.target = "_blank";
-  document.body.appendChild(a); a.click();
-  setTimeout(() => a.remove(), 1000);
-});
 
 /* 3D tilt on the hero card */
 const hero = document.getElementById("hero");
