@@ -332,7 +332,8 @@ document.getElementById("save").addEventListener("click", () => {
     "END:VCARD"].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([v],{type:"text/vcard"}));
-  a.download = "Chris-Elliott.vcf"; document.body.appendChild(a); a.click();
+  a.download = "Chris-Elliott.vcf"; a.target = "_blank";
+  document.body.appendChild(a); a.click();
   setTimeout(() => a.remove(), 1000);
 });
 
